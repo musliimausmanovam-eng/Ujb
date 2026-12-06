@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>6-dars: Ujb — test</title>
+<style>
+:root{--bg:#f7f5f0;--card:#fff;--tx:#1d2a26;--mut:#6b7772;--ac:#1f7a5c;--acl:#dff1ea;--ok:#1f7a5c;--okb:#dff1ea;--no:#b3392f;--nob:#fbe4e1;--bd:#e2ded4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14201c;--card:#1d2c27;--tx:#eaf1ee;--mut:#9fb0a9;--ac:#4cc79d;--acl:#24413a;--ok:#4cc79d;--okb:#1f4036;--no:#ff8f84;--nob:#4a2724;--bd:#2f433c}}
+:root[data-theme="dark"]{--bg:#14201c;--card:#1d2c27;--tx:#eaf1ee;--mut:#9fb0a9;--ac:#4cc79d;--acl:#24413a;--ok:#4cc79d;--okb:#1f4036;--no:#ff8f84;--nob:#4a2724;--bd:#2f433c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:22px;margin:0 0 2px}h2{font-size:18px;margin:22px 0 8px}
+.sub{color:var(--mut);margin:0 0 14px;font-size:15px}
+.bar{height:6px;background:var(--bd);border-radius:6px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px}
+.q{font-size:19px;font-weight:650;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;margin:0 0 9px;padding:13px 14px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;font:inherit}
+.opt:active{background:var(--acl)}
+.opt.ok{background:var(--okb);border-color:var(--ok)}
+.opt.no{background:var(--nob);border-color:var(--no)}
+.exp{margin-top:6px;padding:12px;border-radius:12px;background:var(--acl);font-size:15px}
+.pri{margin-top:14px;width:100%;padding:13px;border:0;border-radius:12px;background:var(--ac);color:#fff;font:inherit;font-weight:650}
+input{width:100%;padding:13px;margin:0 0 10px;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit}
+.big{font-size:44px;font-weight:700;text-align:center;margin:6px 0}
+.err{color:var(--no);font-size:14px;min-height:18px;margin:0}
+.lb{list-style:none;margin:0;padding:0}
+.lb li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--bd)}
+.lb li:last-child{border:0}
+.lb .r{width:34px;font-weight:700;color:var(--ac)}
+.lb .n{flex:1;overflow-wrap:anywhere}
+.lb .s{font-weight:650}
+.lb li.me{background:var(--acl);border-radius:10px}
+.mut{color:var(--mut);font-size:14px;margin:6px 0 0}
+textarea{width:100%;min-height:110px;padding:12px;margin:0 0 4px;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:15px/1.4 inherit}
+.sec{background:transparent;color:var(--ac);border:1.5px solid var(--ac)}
+a.pri{display:block;text-align:center;text-decoration:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>6-dars: Ujb</h1>
+<p class="sub">Takrorlash testi — 15 ta savol</p>
+<section id="main"></section>
+<h2>Guruh reytingi</h2><div class="card"><ol class="lb" id="lb"></ol><p class="mut" id="lbn">Yuklanmoqda…</p></div>
+</main>
+<script>
+const D=[
+["Ujb nima?","Oʻzida bor narsa bilan ajablanish, maqtanish (manmanlik)",["Boshqalarni kamsitish va ulardan yuqori turish","Allohdan qoʻrqib ibodat qilish","Moldunyoga hirs qoʻyish"],"Ujb — manmanlik: oʻzida bor narsa bilan ajablanish va maqtanish."],
+["Ujbning taʼrifi qaysi?","Neʼmatni oʻzining fazilatidan deb bilish va neʼmat beruvchi Zotni unutish",["Neʼmat uchun Allohga shukr qilish","Boshqalarning neʼmatini orzu qilish","Neʼmatni sadaqa qilib tarqatish"],"Ujb: neʼmatni oʻzidan deb bilib, Beruvchini unutishdir."],
+["Kibr va ujb orasidagi farq qaysi?","Kibr — boshqalar bilan, tashqi; ujb — oʻzi bilan, tasavvur va ichkarida",["Kibr — ichkarida, ujb — tashqarida","Ular bir xil narsa, farqi yoʻq","Kibr faqat boylarda, ujb faqat olimlarda boʻladi"],"Kibr boshqalarga nisbatan, ujb esa shaxsning oʻz tasavvuridagi oʻzidan rozilik."],
+["Ujb haqida Qurʼonda qaysi oyatlar zikr qilingan (darsda)?","Tavba, 25; Kahf, 104; Najm, 32",["Fotiha, 1; Ixlos, 1","Baqara, 255; Yosin, 1","Yusuf, 4; Maryam, 10"],"Darsda Tavba 25, Kahf 104 va Najm 32 oyatlari keltirilgan."],
+["Musulmonlar koʻpligi haqida darsda nima deyildi?","Musulmonlar koʻpligi — nusrat (gʻalaba) emas!",["Koʻplik doim gʻalaba keltiradi","Gʻalaba faqat qurol bilan keladi","Nusrat insonning oʻz kuchidan"],"Koʻplikka ishonish — ujb; nusrat faqat Allohdan."],
+["Ujbning ofatlaridan qaysi biri toʻgʻri?","Gunohlarni unuttiradi, tavbani kechiktiradi",["Taqvoni oshiradi","Amallarni qabul qildiradi","Insonni xokisor qiladi"],"Ujb gunohni unuttiradi, tavbani kechiktiradi, kibrni chaqiradi, taʼatni ozaytiradi."],
+["Ujb ibodat va amallarga qanday taʼsir qiladi?","Ularni katta sanashga olib boradi",["Ularni kichik sanashga olib boradi","Ularni koʻpaytiradi","Hech qanday taʼsir qilmaydi"],"Ujb ibodat va amallarni katta sanashga, harakatlarni behuda qilishga olib boradi."],
+["Ujbning 1-davosi nima?","“Bu menga qayerdan keldi? Kim berdi?” deb oʻylash",["Boshqalar bilan oʻzini solishtirish","Koʻproq maqtanish","Amallarni sanab yurish"],"Biz qilyapmiz deb oʻylaganimiz ham Alloh bergan tanada sodir boʻladi."],
+["Nega oʻzimizda bor narsa bilan maqtanmasligimiz kerak?","Chunki u oʻzimizniki emas — omonat",["Chunki hammada bir xil","Chunki tezda yoʻqoladi","Chunki maqtanish faqat boylarga yarashadi"],"Oʻzimniki boʻlmagan narsa bilan nega maqtanaman? Omonat sifatida qabul qiling!"],
+["Ujbning 2-davosi nima?","Amallarini unutish — hatto Paygʻambarlar ham",["Amallarini hammaga aytish","Amallarini sanab, koʻpaytirib yurish","Amal qilmay qoʻyish"],"Amalni unutish, kichik sanash — ujbning davosi."],
+["Ujbning 3-davosi nima?","Allohning rahmatini koʻp oʻylash, shukr qilish",["Faqat jazodan qoʻrqish","Dunyoni tark qilish","Odamlardan uzoqlashish"],"3-davo: rahmatni koʻp oʻylash va shukr; 4-davo: taqvo."],
+["Tavfiq nima?","Oʻsha narsani qila olishlik (Alloh bergan imkon)",["Oʻz kuchim bilan erishgan natija","Omad va tasodif","Boshqalarning yordami"],"Biror ishni qila olishimiz ham Allohning tavfiqi bilan."],
+["Darsdagi 1-vazifa nima edi?","Har kuni kamida 100 ta istigʻfor aytish",["Har kuni 10 ta sadaqa berish","Har kuni 1 juz oʻqish","Har hafta roʻza tutish"],"Vazifa: kuniga kamida 100 ta istigʻfor."],
+["Darsdagi 2-vazifa nima edi?","Qusursiz kiyinishga intilmaslik",["Eng chiroyli kiyinish","Hamma bilan bir xil kiyinish","Yangi kiyim sotib olish"],"Kiyim bilan ham ujbga tushmaslik uchun qusursiz kiyinishga intilmaslik."],
+["Darsdagi 3-vazifa nima edi?","Birovlarning yomon, oʻzingizning yaxshi amalingizni unutish",["Birovlarning yaxshi amalini unutish","Oʻzingizning yomon amalingizni unutish","Hammasini yozib borish"],"Boshqalarning yomonligini va oʻzingning yaxshi amalingni unut."]
+];
+const $=s=>document.querySelector(s);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let me="",qs,qi,sc,locked,t0;
+
+// ---- reyting (Firebase Realtime Database, REST) ----
+const DB="";  // <-- Firebase Database URL shu yerga qoʻyiladi
+let rows=[];
+function key(n){const s=n.trim().toLowerCase();let h=5381;for(const c of s)h=((h*33)^c.codePointAt(0))>>>0;
+ return (s.normalize("NFKD").replace(/[^a-z0-9]/g,"").slice(0,20)||"u")+"-"+h.toString(36)}
+function renderLB(msg){
+ const ol=$("#lb");ol.innerHTML="";
+ const r=rows.slice().sort((a,b)=>b.score-a.score||a.secs-b.secs||a.ts-b.ts);
+ r.forEach((x,i)=>{const li=document.createElement("li");if(me&&key(me)===x.id)li.className="me";
+  const a=document.createElement("span");a.className="r";a.textContent=(i+1)+"-oʻrin";
+  const b=document.createElement("span");b.className="n";b.textContent=x.name;
+  const c=document.createElement("span");c.className="s";c.textContent=x.score+"/"+x.total+" · "+x.secs+" s";
+  li.append(a,b,c);ol.appendChild(li)});
+ $("#lbn").textContent=msg||(r.length?"Ball teng boʻlsa, tezroq tugatgan yuqorida. Reyting avtomatik yangilanadi.":"Hali hech kim test topshirmagan.");
+}
+async function load(){
+ if(!DB){renderLB("Reyting hali ulanmagan.");return}
+ try{
+  const j=await (await fetch(DB+"/scores.json",{cache:"no-store"})).json();
+  rows=Object.entries(j||{}).filter(([k,v])=>v&&typeof v.score==="number").map(([k,v])=>({id:k,name:String(v.name||"").slice(0,40),score:v.score,total:v.total||15,secs:v.secs||0,ts:v.ts||0}));
+  renderLB();
+ }catch(e){renderLB("Reytingni yuklab boʻlmadi. Internetni tekshiring.")}
+}
+async function submit(secs){
+ if(!DB)return;
+ const id=key(me);
+ try{
+  await load();
+  const old=rows.find(r=>r.id===id);
+  if(old&&(old.score>sc||(old.score===sc&&old.secs<=secs))){return}
+  await fetch(DB+"/scores/"+id+".json",{method:"PUT",body:JSON.stringify({name:me,score:sc,total:qs.length,secs,ts:Date.now()})});
+  await load();
+ }catch(e){renderLB("Natijani yuborib boʻlmadi. Internetni tekshiring.")}
+}
+load();setInterval(load,5000);
+// ---- boshlash ----
+function home(){
+ const el=$("#main");
+ el.innerHTML=`<div class="card"><p class="q">Ism va familyangizni kiriting</p><input id="nm" placeholder="Masalan: Ali Valiyev" maxlength="40" autocomplete="name"><p class="err" id="er"></p><button class="pri" id="go">Boshlash</button></div>`;
+ try{const s=sessionStorage.getItem("ujbname");if(s)$("#nm").value=s}catch(e){}
+ $("#go").onclick=()=>{
+  const v=$("#nm").value.trim().replace(/\s+/g," ");
+  if(v.split(" ").length<2||v.length<5){$("#er").textContent="Iltimos, ism va familyani toʻliq yozing.";return}
+  me=v;try{sessionStorage.setItem("ujbname",v)}catch(e){}
+  start()};
+}
+function start(){qs=shuf(D);qi=0;sc=0;locked=false;t0=Date.now();showQ()}
+function showQ(){
+ const el=$("#main");
+ if(qi>=qs.length){
+  const p=Math.round(sc/qs.length*100),secs=Math.round((Date.now()-t0)/1000);
+  submit(secs);
+  el.innerHTML=`<div class="card"><p class="mut" style="text-align:center;margin:0" id="who"></p><div class="big">${sc} / ${qs.length}</div><p style="text-align:center;margin:0">${p>=80?"Ajoyib! Mavzuni yaxshi bilasiz.":p>=50?"Yomon emas, yana bir bor takrorlang.":"Konspektni qayta oʻqib, yana urinib koʻring."}</p><p class="mut" style="text-align:center">Natijangiz reytingga yozildi — pastda koʻring.</p><button class="pri" id="r">Qaytadan topshirish</button></div>`;
+  $("#who").textContent=me;$("#r").onclick=start;
+  setTimeout(()=>$("#lb").scrollIntoView({behavior:"smooth"}),600);return}
+ const [q,c,w,e]=qs[qi];
+ el.innerHTML=`<div class="bar"><i style="width:${qi/qs.length*100}%"></i></div>
+ <div class="meta"><span>Savol ${qi+1} / ${qs.length}</span><span>Toʻgʻri: ${sc}</span></div>
+ <div class="card"><p class="q"></p><div id="o"></div><div id="x"></div></div>`;
+ el.querySelector(".q").textContent=q;
+ const o=$("#o");
+ shuf([c,...w]).forEach(t=>{const b=document.createElement("button");b.className="opt";b.textContent=t;
+  b.onclick=()=>{
+   if(locked)return;locked=true;
+   const ok=t===c;if(ok)sc++;
+   [...o.children].forEach(x=>{if(x.textContent===c)x.classList.add("ok")});
+   if(!ok)b.classList.add("no");
+   const x=$("#x");x.innerHTML=`<div class="exp"></div><button class="pri"></button>`;
+   x.querySelector(".exp").textContent=(ok?"Toʻgʻri! ":"Notoʻgʻri. ")+e;
+   const n=x.querySelector(".pri");n.textContent=qi===qs.length-1?"Natijani koʻrish":"Keyingi savol";
+   n.onclick=()=>{qi++;locked=false;showQ();window.scrollTo(0,0)};
+  };o.appendChild(b)});
+}
+home();
+</script>
+</body>
+</html>
